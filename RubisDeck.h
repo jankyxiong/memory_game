@@ -1,18 +1,15 @@
 // rubis.h  (minimal version so RubisDeck compiles)
-#ifndef RUBIS_H
-#define RUBIS_H
+#ifndef RUBISDECK_H
+#define RUBISDECK_H
 
 #include <ostream>
+#include "DeckFactory.h"
+#include "Rubis.h"
 
-class Rubis {
-    int value;
-    Rubis(int v) : value{v} {}      // private: only RubisDeck creates rubis
-    friend class RubisDeck;
+class RubisDeck: public DeckFactory<Rubis> {
+    RubisDeck();
 public:
-    operator int() const { return value; }
-    friend std::ostream& operator<<(std::ostream& os, const Rubis& r) {
-        return os << r.value << " rubis";
-    }
+   static RubisDeck& make_RubisDeck();
 };
 
 #endif

@@ -3,7 +3,6 @@
 
 #include <iostream>
 
-class RubisDeck;
 
 // Only RubisDeck can create Rubis objects.
 class Rubis {

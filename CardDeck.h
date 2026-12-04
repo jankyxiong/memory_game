@@ -1,16 +1,22 @@
 #ifndef CARDDECK_H
 #define CARDDECK_H
 
-#include "Card.h"
-#include "DeckFactory.h"
-
-class CardDeck : public DeckFactory<Card> {
+class CardDeck
+{
 private:
-  CardDeck();
-
+    /* data */
 public:
-  static CardDeck& make_CardDeck();
+    static CardDeck& make_CardDeck();
+    CardDeck(/* args */);
+    ~CardDeck();
 };
 
-#endif
+CardDeck::CardDeck(/* args */)
+{
+}
 
+CardDeck::~CardDeck()
+{
+}
+
+#endif // !CARDDECK_H

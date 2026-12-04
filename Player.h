@@ -5,20 +5,19 @@
 using namespace std;
 
 
+enum Side
+{
+    top,
+    bottom,
+    left,
+    right, 
+};
+
 class Player
 {
    
 
 public:
-
-    enum Side
-    {
-       top,
-       bottom,
-       left,
-       right, 
-    };
-
 
     string getName() const;
     void setActive(bool);
@@ -34,23 +33,6 @@ public:
     Side getSide();
 };
 
-Player::Side Player::getSide()
-{
-
-}
-
-void Player::setSide(Side)
-{
-
-}
-
-Player::Player(/* args */)
-{
-}
-
-Player::~Player()
-{
-}
 
 
 #endif // 0

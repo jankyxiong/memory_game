@@ -1,47 +1,42 @@
+// deckfactory.h
 #ifndef DECKFACTORY_H
 #define DECKFACTORY_H
 
-#include <algorithm>
 #include <vector>
+#include <algorithm>   // std::random_shuffle
+#include <cstddef>
 
-
-/*
- * Abstract factory for a deck of items (cards or rubis).
- * Holds pointers to the items it owns and deals them out one at a time.
- * CardDeck, RubisDeck are responsible for filling the deck. 
- */
-template <class C>
+template <class C>     // C is intended to be Card or Rubis
 class DeckFactory {
-
 protected:
-  std::vector<C*> items;
-  size_t next = 0;
+    std::vector<C*> items;   // the deck owns its cards/rubis
+    std::size_t next = 0;    // index of the next item to hand out
 
-  DeckFactory() = default;
+    // Protected constructor: abstract factory, only derived decks can be built
+    DeckFactory() = default;
 
 public:
-  DeckFactory(const DeckFactory&) = delete;
-  DeckFactory& operator=(const DeckFactory&) = delete;
+    virtual ~DeckFactory() {
+        for (C* item : items) delete item;
+    }
 
-  virtual ~DeckFactory() = 0;
+    // A deck is a unique resource, so no copying
+    DeckFactory(const DeckFactory&) = delete;
+    DeckFactory& operator=(const DeckFactory&) = delete;
 
-  void shuffle() { std::random_shuffle(items.begin(), items.end()); }
+    void shuffle() {
+        std::random_shuffle(items.begin(), items.end());
+        next = 0;            // restart dealing from the top
+    }
 
-  C* getNext() {
-    if (isEmpty()) return nullptr;
-    return items[next++];
-  } 
+    C* getNext() {
+        if (isEmpty()) return nullptr;
+        return items[next++];
+    }
 
-  bool isEmpty() const { return next >= items.size(); }
+    bool isEmpty() const {
+        return next >= items.size();
+    }
 };
-
-/* 
- * Virtual destructor must still be defined, since defined destructors always call it.
- * Deletes every item the deck created.
- */
-template <class C>
-DeckFactory<C>::~DeckFactory() {
-  for (C* item : items) delete items;
-}
 
 #endif
