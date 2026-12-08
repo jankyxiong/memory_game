@@ -4,9 +4,13 @@
 #include "Card.h"
 #include <array>
 #include <stdexcept>
+#include <utility>
 
 enum Letter { A, B, C, D, E };
 enum Number { One, Two, Three, Four, Five };
+
+// A board position such as B4: (row letter, column number)
+using Position = std::pair<Letter, Number>;
 
 // Thrown when a position is outside the board or is the empty centre
 class OutOfRange : public std::out_of_range {
