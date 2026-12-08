@@ -1,8 +1,9 @@
 #include "Board.h"
+#include "CardDeck.h"
 
 // Validates a position
 void Board::checkPosition(const Letter& l, const Number& n) const {
-    if (l < A || l > E || n < One || n > Five || (l == C && n == Three))
+    if (l < A || l > E || n < One || n > Five || isCenter(l, n))
         throw OutOfRange("Invalid board position");
 }
 
@@ -46,4 +47,20 @@ void Board::setCard(const Letter& l, const Number& n, Card* card) {
 void Board::allFacesDown() {
     for (auto& row : faceUp)
         row.fill(false);
+}
+
+Board::Board() {
+   CardDeck& deck = CardDeck::make_CardDeck();
+   deck.shuffle();
+
+   for (int row = 0; row < N; ++row) {
+      for (int col = 0; col < N; ++col) {
+         if (isCenter(row, col))
+            continue;
+         Card* card = deck.getNext();
+         if (card == nullptr)
+            throw NoMoreCards("Not enough cards to fill the board");
+         cards[row][col] = card;
+      }
+   }
 }

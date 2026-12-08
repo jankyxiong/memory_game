@@ -24,6 +24,7 @@ public:
     ~Player();
     void setSide(Side);
     Side getSide();
+    friend std::ostream& operator<<(std::ostream& out, const Player& player);
 };
 
 #endif  // 0

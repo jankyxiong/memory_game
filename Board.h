@@ -28,9 +28,10 @@ private:
 
     // Throws OutOfRange if (l, n) is off the board or the empty centre
     void checkPosition(const Letter& l, const Number& n) const;
+    static bool isCenter(int row, int col) { return row == C && col == Three; }
 
 public:
-    Board() = default;
+    Board();
 
     bool isFaceUp(const Letter&, const Number&) const;
     bool turnFaceUp(const Letter&, const Number&);
@@ -38,6 +39,7 @@ public:
     Card* getCard(const Letter&, const Number&) const;
     void setCard(const Letter&, const Number&, Card*);
     void allFacesDown();
+    friend std::ostream& operator<<(std::ostream& out, const Board& board);
 };
 
 #endif  // BOARD_H
