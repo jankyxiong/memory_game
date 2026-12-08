@@ -6,10 +6,11 @@
 #include "DeckFactory.h"
 #include "Rubis.h"
 
-class RubisDeck: public DeckFactory<Rubis> {
+class RubisDeck : public DeckFactory<Rubis> {
     RubisDeck();
+
 public:
-   static RubisDeck& make_RubisDeck();
+    static RubisDeck& make_RubisDeck();
 };
 
 #endif

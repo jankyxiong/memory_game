@@ -4,12 +4,12 @@
 
 #include <string>
 
-enum FaceAnimal     { Crab, Penguin, Octopus, Turtle, Walrus, NumAnimals };
+enum FaceAnimal { Crab, Penguin, Octopus, Turtle, Walrus, NumAnimals };
 enum FaceBackground { Red, Green, Purple, Blue, Yellow, NumBackgrounds };
 
 class Card {
 private:
-    FaceAnimal     animal;
+    FaceAnimal animal;
     FaceBackground background;
 
     // Private: only the factory can create cards (25 unique cards, no duplicates)
@@ -22,7 +22,7 @@ public:
     Card& operator=(const Card&) = delete;
 
     // Type conversions so a Card can be used as its animal or colour
-    operator FaceAnimal()     const { return animal; }
+    operator FaceAnimal() const { return animal; }
     operator FaceBackground() const { return background; }
 
     int getNRows() const { return 3; }

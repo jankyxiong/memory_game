@@ -4,28 +4,21 @@
 #include "Rubis.h";
 using namespace std;
 
-
-enum Side
-{
+enum Side {
     top,
     bottom,
     left,
-    right, 
+    right,
 };
 
-class Player
-{
-   
-
+class Player {
 public:
-
     string getName() const;
     void setActive(bool);
     bool isActive();
     int getNRubies() const;
     void addRubis(const Rubis&);
     void setDisplayMode(bool endOfGame);
-       
 
     Player(/* args */);
     ~Player();
@@ -33,6 +26,4 @@ public:
     Side getSide();
 };
 
-
-
-#endif // 0
+#endif  // 0

@@ -1,0 +1,26 @@
+# Shared formatting style for the Memoarrr! project.
+# VS Code's C/C++ extension picks this file up automatically (Shift+Alt+F).
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++11
+
+# 4-space indentation; public:/private: sit flush with the class keyword
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 100
+
+# Opening braces on the same line: class Board {   bool f() {
+BreakBeforeBraces: Attach
+
+# Keep short one-liners like `int getNRows() const { return 3; }` on one line,
+# but always put if-bodies on their own line
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# Card* p, not Card *p
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# Keep #include order as written (project headers before std headers)
+SortIncludes: false

@@ -6,11 +6,10 @@
 
 class CardDeck : public DeckFactory<Card> {
 private:
-  CardDeck();
+    CardDeck();
 
 public:
-  static CardDeck& make_CardDeck();
+    static CardDeck& make_CardDeck();
 };
 
 #endif
-
