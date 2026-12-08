@@ -1,57 +1,14 @@
 #include "Card.h"
 
-#include <iostream>
-
-Card::Card(FaceAnimal a, FaceBackground b) : animal(a), background(b) {}
-
-char Card::animalChar(FaceAnimal a) {
-  switch (a) {
-    case Crab:
-      return 'C';
-    case Penguin:
-      return 'P';
-    case Octopus:
-      return 'O';
-    case Turtle:
-      return 'T';
-    case Walrus:
-      return 'W';
-  }
-  return '?';
+namespace {
+  const char ANIMAL_CHARS[] = "CPOTW"; // crab, penguin, octopus, turtle, walrus
+  const char BACKGROUND_CHARS[] = "rgpby"; // red, green, purple, blue, yellow
 }
 
-char Card::backgroundChar(FaceBackground b) {
-  switch (b) {
-    case Red:
-      return 'r';
-    case Green:
-      return 'g';
-    case Purple:
-      return 'p';
-    case Blue:
-      return 'b';
-    case Yellow:
-      return 'y';
-  }
-  return '?';
-}
-
-// Conversion operators
-Card::operator FaceAnimal() const { return animal; }
-Card::operator FaceBackground() const { return background; }
-
-int Card::getNRows() const { return 3; }
-
+// Returns one row of the card's 3x3 display.
 std::string Card::operator()(int row) const {
-  char bg = backgroundChar(background);
-  if (row == 1) {
-    return std::string(1, bg) + animalChar(animal) + bg;
-  }
-  return std::string(3, bg);
-}
-
-void Card::display() const {
-  for (int row = 0; row < getNRows(); ++row) {
-    std::cout << (*this)(row) << std::endl;
-  }
+  const char bg = BACKGROUND_CHARS[background];
+  std::string line(3, bg);
+  if (row == 1) line[1] = ANIMAL_CHARS[animal];
+  return line;
 }

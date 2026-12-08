@@ -4,10 +4,11 @@
 
 #include <string>
 
-enum FaceAnimal     { Crab, Penguin, Octopus, Turtle, Walrus };
-enum FaceBackground { Red, Green, Purple, Blue, Yellow };
+enum FaceAnimal     { Crab, Penguin, Octopus, Turtle, Walrus, NumAnimals };
+enum FaceBackground { Red, Green, Purple, Blue, Yellow, NumBackgrounds };
 
 class Card {
+private:
     FaceAnimal     animal;
     FaceBackground background;
 
