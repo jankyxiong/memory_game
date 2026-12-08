@@ -1,92 +1,49 @@
 #include "Board.h"
 
-
-
-bool Board::isFaceUp(const Letter& l, const Number& n)const 
-{
-   int r = static_cast<int>(l);
-   int c = static_cast<int>(n);
-
-   if(r>4 || r <0 || c > 4 || c<0)
-   {
-    std::__throw_out_of_range("Invalid Board Position");
-   }
-
-   return faceUp[r][c];
+// Validates a position
+void Board::checkPosition(const Letter& l, const Number& n) const {
+    if (l < A || l > E || n < One || n > Five || (l == C && n == Three))
+        throw OutOfRange("Invalid board position");
 }
 
-bool Board::turnFaceUp(const Letter& l, const Number& n) 
-{
-   int r = static_cast<int>(l);
-   int c = static_cast<int>(n);
+// Returns true if the card at (l, n) is face up
+bool Board::isFaceUp(const Letter& l, const Number& n) const {
+    checkPosition(l, n);
+    return faceUp[l][n];
+}
 
-   if(r>4 || r <0 || c > 4 || c<0)
-   {
-    std::__throw_out_of_range("Invalid Board Position");
-   }
-
-   if(faceUp[r][c] == true)
-   {
+// Turns the card at (l, n) face up
+bool Board::turnFaceUp(const Letter& l, const Number& n) {
+    checkPosition(l, n);
+    if (faceUp[l][n])
         return false;
-   }else
-   {
-        faceUp[r][c] = true;
-   }
+    faceUp[l][n] = true;
+    return true;
 }
 
-bool Board::turnFaceDown(const Letter& l, const Number& n) 
-{
-   int r = static_cast<int>(l);
-   int c = static_cast<int>(n);
-
-   if(r>4 || r <0 || c > 4 || c<0)
-   {
-    std::__throw_out_of_range("Invalid Board Position");
-   }
-
-   if(faceUp[r][c] == false)
-   {
+// Turns the card at (l, n) face down
+bool Board::turnFaceDown(const Letter& l, const Number& n) {
+    checkPosition(l, n);
+    if (!faceUp[l][n])
         return false;
-   }else
-   {
-        faceUp[r][c] = false;
-   }
+    faceUp[l][n] = false;
+    return true;
 }
 
-Card* Board::getCard (const Letter& l, const Number& n) 
-{
-   int r = static_cast<int>(l);
-   int c = static_cast<int>(n);
-
-   if(r>4 || r <0 || c > 4 || c<0)
-   {
-    std::__throw_out_of_range("Invalid Board Position");
-   }
-
-   cards[r][c];
+// Returns a pointer to the card at (l, n)
+Card* Board::getCard(const Letter& l, const Number& n) const {
+    checkPosition(l, n);
+    return cards[l][n];
 }
 
-void Board::setCard( const Letter& l, const Number& n, Card *card)
-{
-   int r = static_cast<int>(l);
-   int c = static_cast<int>(n);
-
-   if(r>4 || r <0 || c > 4 || c<0)
-   {
-    std::__throw_out_of_range("Invalid Board Position");
-   }
-
-    cards[r][c] = card;
+// Places the given card at (l, n)
+void Board::setCard(const Letter& l, const Number& n, Card* card) {
+    checkPosition(l, n);
+    cards[l][n] = card;
 }
 
-void Board::allFacesDown()
-{
-    for(int i = 0; i < N; i++)
-    {
-        for(int j = 0 ; j < N; j++)
-        {
-            faceUp[i][j] = false;
-        }
-    }
+// Turns every card face down
+void Board::allFacesDown() {
+    for (auto& row : faceUp)
+        row.fill(false);
 }
-

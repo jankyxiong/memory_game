@@ -1,38 +1,43 @@
 #ifndef BOARD_H
 #define BOARD_H
-#include "Card.h";
-#include <array>;
 
-enum Letter{A,B,C,D,E};
-enum Number{One, Two, Three, Four,Five};
+#include "Card.h"
+#include <array>
+#include <stdexcept>
 
+enum Letter { A, B, C, D, E };
+enum Number { One, Two, Three, Four, Five };
 
-class Board
-{
-private:
-    static const int N = 5;
-    std::array<std::array<Card*, N>, N> cards{};
-    std::array<std::array<bool,  N>, N> faceUp{};
+// Thrown when a position is outside the board or is the empty centre
+class OutOfRange : public std::out_of_range {
 public:
-    bool isFaceUp(const Letter&, const Number&)const;
-    bool turnFaceUp(const Letter&, const Number&);
-    bool turnFaceDown(const Letter&, const Number&);
-    Card* getCard( const Letter&, const Number& );
-    void setCard( const Letter&, const Number&, Card* ) ;
-    void allFacesDown ();
-    
-    Board(/* args */);
-    ~Board();
+    using std::out_of_range::out_of_range;
 };
 
+// Thrown when the deck runs out of cards while building the board
+class NoMoreCards : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
-Board::Board(/* args */)
-{
-}
+class Board {
+private:
+    static const int N = 5;
+    std::array<std::array<Card*, N>, N> cards{};  // nullptr = empty
+    std::array<std::array<bool, N>, N> faceUp{};  // all false initially
 
-Board::~Board()
-{
-}
+    // Throws OutOfRange if (l, n) is off the board or the empty centre
+    void checkPosition(const Letter& l, const Number& n) const;
 
+public:
+    Board() = default;
 
-#endif // !BOARD_H
+    bool isFaceUp(const Letter&, const Number&) const;
+    bool turnFaceUp(const Letter&, const Number&);
+    bool turnFaceDown(const Letter&, const Number&);
+    Card* getCard(const Letter&, const Number&) const;
+    void setCard(const Letter&, const Number&, Card*);
+    void allFacesDown();
+};
+
+#endif  // BOARD_H
