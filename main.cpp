@@ -4,12 +4,15 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cstdlib>   
+#include <ctime>     
 #include <functional>
 #include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
+
 
 #include "Display.h"
 #include "ExpertRules.h"
@@ -126,7 +129,8 @@ Position chooseCard(Game& game, const Rules& rules, const Player& player) {
 // Shows each player, one at a time, the three cards in front of them.
 void revealCardsInFront(Game& game, const Display& display) {
     for (const Player& player : game.getPlayers()) {
-        std::cout << "\n" << player.getName() << ", press Enter to look at your 3 cards "
+        std::cout << "\n"
+                  << player.getName() << ", press Enter to look at your 3 cards "
                   << "(other players look away)...";
         readLine();
         const std::vector<Position> front = cardsInFrontOf(player.getSide());
@@ -185,8 +189,7 @@ void playRound(Game& game, Rules& rules, const Display& display, RubisDeck& rubi
             Rubis* prize = rubisDeck.getNext();
             if (prize != nullptr) {
                 player.addRubis(*prize);
-                std::cout << player.getName() << " wins the round and gets " << *prize
-                          << "!\n";
+                std::cout << player.getName() << " wins the round and gets " << *prize << "!\n";
             }
         }
     }
@@ -198,9 +201,8 @@ void printResults(Game& game) {
     std::vector<Player> ranking = game.getPlayers();
     for (Player& player : ranking)
         player.setDisplayMode(true);
-    std::sort(ranking.begin(), ranking.end(), [](const Player& a, const Player& b) {
-        return a.getNRubies() < b.getNRubies();
-    });
+    std::sort(ranking.begin(), ranking.end(),
+              [](const Player& a, const Player& b) { return a.getNRubies() < b.getNRubies(); });
 
     std::cout << "\n===== Final results =====\n";
     for (const Player& player : ranking)
@@ -229,6 +231,7 @@ const std::array<std::function<std::unique_ptr<Rules>()>, 2> RULE_SETS{{
 
 int main() {
     try {
+        std::srand(static_cast<unsigned>(std::time(nullptr))); // randomize a new board
         std::cout << "Welcome to Memoarrr!\n\n"
                   << "Game versions:\n"
                   << "  1. Base game\n"

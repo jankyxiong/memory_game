@@ -2,11 +2,11 @@
 #ifndef RUBISDECK_H
 #define RUBISDECK_H
 
-#include <ostream>
 #include "DeckFactory.h"
 #include "Rubis.h"
 
 class RubisDeck : public DeckFactory<Rubis> {
+private:
     RubisDeck();
 
 public:

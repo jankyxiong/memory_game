@@ -16,10 +16,7 @@ protected:
     DeckFactory() = default;
 
 public:
-    virtual ~DeckFactory() {
-        for (C* item : items)
-            delete item;
-    }
+    virtual ~DeckFactory() = 0;
 
     // A deck is a unique resource, so no copying
     DeckFactory(const DeckFactory&) = delete;
@@ -38,5 +35,11 @@ public:
 
     bool isEmpty() const { return next >= items.size(); }
 };
+
+template <class C>
+DeckFactory<C>::~DeckFactory() {
+    for (C* item : items)
+        delete item;
+}
 
 #endif

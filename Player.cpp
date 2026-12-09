@@ -5,7 +5,7 @@
 #include <array>
 
 // Builds a player with the given name and side; starts active with 0 rubies.
-Player::Player(const string& name, Side side) : name{name}, side{side} {
+Player::Player(const std::string& name, Side side) : name{name}, side{side} {
 }
 
 // Nothing to clean up: all members manage themselves.
@@ -13,7 +13,7 @@ Player::~Player() {
 }
 
 // Returns the player's name.
-string Player::getName() const {
+std::string Player::getName() const {
     return name;
 }
 
@@ -53,7 +53,7 @@ void Player::setSide(Side newSide) {
 }
 
 // Converts a Side to text using a lookup table (no switch needed).
-string toString(Side side) {
+std::string toString(Side side) {
     static const std::array<const char*, 4> NAMES{"top", "bottom", "left", "right"};
     return NAMES[static_cast<int>(side)];
 }

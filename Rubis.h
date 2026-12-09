@@ -19,4 +19,4 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Rubis& r);
 };
 
-#endif  // DEBUG
+#endif // RUBIS_H

@@ -53,19 +53,19 @@ void Board::allFacesDown() {
 }
 
 Board::Board() {
-   CardDeck& deck = CardDeck::make_CardDeck();
-   deck.shuffle();
+    CardDeck& deck = CardDeck::make_CardDeck();
+    deck.shuffle();
 
-   for (int row = 0; row < N; ++row) {
-      for (int col = 0; col < N; ++col) {
-         if (isCenter(row, col))
-            continue;
-         Card* card = deck.getNext();
-         if (card == nullptr)
-            throw NoMoreCards("Not enough cards to fill the board");
-         cards[row][col] = card;
-      }
-   }
+    for (int row = 0; row < N; ++row) {
+        for (int col = 0; col < N; ++col) {
+            if (isCenter(row, col))
+                continue;
+            Card* card = deck.getNext();
+            if (card == nullptr)
+                throw NoMoreCards("Not enough cards to fill the board");
+            cards[row][col] = card;
+        }
+    }
 }
 
 // Prints the board as in the spec: each card is 3x3 characters, cards are
@@ -74,9 +74,9 @@ Board::Board() {
 // the middle line of each row and column numbers (1-5) underneath.
 std::ostream& operator<<(std::ostream& out, const Board& board) {
     const std::string ROW_LABELS = "ABCDE";
-    const std::string MARGIN = "    ";        // left margin when no label
-    const std::string FACE_DOWN = "zzz";       // one row of a hidden card
-    const std::string EMPTY = "   ";           // one row of the empty centre
+    const std::string MARGIN = "    ";    // left margin when no label
+    const std::string FACE_DOWN = "zzz";  // one row of a hidden card
+    const std::string EMPTY = "   ";      // one row of the empty centre
     const int CARD_ROWS = 3;
 
     for (int row = 0; row < Board::N; ++row) {

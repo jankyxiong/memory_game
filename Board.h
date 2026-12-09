@@ -5,6 +5,7 @@
 #include <array>
 #include <stdexcept>
 #include <utility>
+#include <ostream>
 
 enum Letter { A, B, C, D, E };
 enum Number { One, Two, Three, Four, Five };

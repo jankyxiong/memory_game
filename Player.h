@@ -2,9 +2,8 @@
 #define PLAYER_H
 #include <string>
 #include "Rubis.h"
-using namespace std;
 
-enum Side {
+enum class Side {
     top,
     bottom,
     left,
@@ -13,21 +12,21 @@ enum Side {
 
 class Player {
 private:
-    string name;             // player's name
+    std::string name;             // player's name
     Side side;               // side of the board where the player sits
     int nRubies = 0;         // rubies won so far
     bool active = true;      // still in the current round?
     bool endOfGame = false;  // display mode used by operator<<
 
 public:
-    string getName() const;
+    std::string getName() const;
     void setActive(bool);
     bool isActive() const;
     int getNRubies() const;
     void addRubis(const Rubis&);
     void setDisplayMode(bool endOfGame);
 
-    Player(const string& name, Side side);
+    Player(const std::string& name, Side side);
     ~Player();
     void setSide(Side);
     Side getSide() const;
@@ -35,6 +34,6 @@ public:
 };
 
 // Returns the side as text, e.g. left -> "left".
-string toString(Side side);
+std::string toString(Side side);
 
-#endif  // 0
+#endif // PLAYER_H

@@ -16,8 +16,8 @@ private:
     const Card* previousCard = nullptr;
     const Card* currentCard = nullptr;
     std::vector<Position> faceUpOrder;  // face-up cards, in the order turned
-    friend class Rules;  // Rules reads the player list to manage turns
-    
+    friend class Rules;                 // Rules reads the player list to manage turns
+
 public:
     Game() = default;
     int getRound() const;
@@ -46,9 +46,9 @@ public:
     // All players, in the order they were added
     std::vector<Player>& getPlayers();
     const std::vector<Player>& getPlayers() const;
-    
-    // Prints the board 
+
+    // Prints the board
     friend std::ostream& operator<<(std::ostream& out, const Game& game);
 };
 
-#endif  // GAME_H
+#endif  // GAME_H

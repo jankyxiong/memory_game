@@ -44,9 +44,9 @@ public:
     bool applyEffect(Game&, const Position&, const AskPosition&) override;
 
     // Used by the animal actions:
-    void giveExtraTurn();               // crab
-    void skipNextPlayer();              // turtle
-    void block(const Position& pos);    // walrus
+    void giveExtraTurn();             // crab
+    void skipNextPlayer();            // turtle
+    void block(const Position& pos);  // walrus
 };
 
 #endif  // EXPERTRULES_H

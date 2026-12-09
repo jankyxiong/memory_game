@@ -16,8 +16,8 @@ bool OctopusEffect::apply(ExpertRules&, Game& game, const Position& where,
     while (true) {
         if (!ask("Card next to the octopus to swap with (e.g. B4): ", other))
             continue;
-        const int distance = std::abs(other.first - where.first) +
-                             std::abs(other.second - where.second);
+        const int distance =
+            std::abs(other.first - where.first) + std::abs(other.second - where.second);
         if (distance != 1) {
             std::cout << "That card is not directly above, below, left or right of the octopus.\n";
             continue;
@@ -32,8 +32,7 @@ bool OctopusEffect::apply(ExpertRules&, Game& game, const Position& where,
 }
 
 // Lets the player turn one face-up card face down, or press Enter to skip.
-bool PenguinEffect::apply(ExpertRules&, Game& game, const Position&,
-                          const AskPosition& ask) const {
+bool PenguinEffect::apply(ExpertRules&, Game& game, const Position&, const AskPosition& ask) const {
     if (game.getPreviousCard() == nullptr) {
         std::cout << "Penguin turned over first: no special action.\n";
         return false;
